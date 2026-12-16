@@ -1,7 +1,7 @@
 
  
 /**
- * منصة BodA - Build Your Self
+ * منصة TREASURE - Build Your Self
  * الكابتن: كابتن عبد الرحيم
  * إدارة الحالة والمحتوى المحمي ونظام التوجيه (Router)
  */
@@ -139,7 +139,7 @@ async function applyAuthUser(fbUser) {
     const onTrial = !isAdmin && !paid && trialInfo(profile).active;
     state.currentUser = {
       uid: fbUser.uid,
-      name: isAdmin ? 'Coach Abdelrahim' : ((profile && profile.name) || 'متدرب BodA'),
+      name: isAdmin ? 'Coach Abdelrahim' : ((profile && profile.name) || 'متدرب TREASURE'),
       email: fbUser.email || '',
       trial: onTrial,
       role: isAdmin ? 'admin' : (paid || onTrial ? 'approved' : 'pending'),
@@ -148,7 +148,7 @@ async function applyAuthUser(fbUser) {
     };
   } catch (err) {
     console.error(err);
-    state.currentUser = { uid: fbUser.uid, name: 'متدرب BodA', email: fbUser.email || '', role: 'pending', plan: '' };
+    state.currentUser = { uid: fbUser.uid, name: 'متدرب TREASURE', email: fbUser.email || '', role: 'pending', plan: '' };
   }
 }
  
@@ -187,7 +187,7 @@ async function loadAdminData() {
   ));
 }
  
-// --- نظام التمرين: مصدر واحد لصفحة التمارين وقسم "أسبوعك مع BodA" ---
+// --- نظام التمرين: مصدر واحد لصفحة التمارين وقسم "أسبوعك مع TREASURE" ---
 const WORKOUT_NOTE = 'الالتزام بـ 3 مجموعات لكل تمرينة، وتكرارات بين 6-8 عدّات للوصول إلى الفشل العضلي المحسوب.';
 const WORKOUT_PLAN = [
   { title: "اليوم الأول: بنش + ظهر 1", exercises: ["دامبل عالي", "سحب عالي", "بار واطي", "سحب أرضي ضيق", "فراشة", "حبل ظهر"] },
@@ -401,7 +401,7 @@ function renderHomePage() {
   return `
     <!-- 1. الهيرو الرئيسي -->
     <section class="hero-dark">
-      <img class="hero-photo" src="hero-man.jpg" alt="" aria-hidden="true">
+      <img class="hero-photo" src="assets/images/hero-treasure-wide.jpg" alt="كابتن عبد الرحيم — TREASURE Gym" width="2000" height="700" decoding="async">
       <div class="hero-inner">
         <div class="hero-copy">
           <div class="hero-eyebrow"><span>أكثر من مجرد تدريب</span><i class="fa-solid fa-arrow-right-long"></i></div>
@@ -533,10 +533,10 @@ function renderHomePage() {
       </div>
     </section>
  
-    <!-- فاعليات وتحديات BodA -->
+    <!-- فاعليات وتحديات TREASURE -->
     <section id="events" style="margin: 55px 0;">
       <div style="text-align: center; margin-bottom: 30px;">
-        <h3 class="section-title"><i class="fa-solid fa-trophy"></i> فاعليات وتحديات BodA</h3>
+        <h3 class="section-title"><i class="fa-solid fa-trophy"></i> فاعليات وتحديات TREASURE</h3>
         <p class="text-muted" style="max-width: 640px; margin: 8px auto 0;">مش بس جدول تمارين.. إحنا مجتمع كامل بيشجعك تكمّل. تحديات ولايفات ومسابقات بجوايز.</p>
       </div>
       <div class="grid-3 ev-grid">
@@ -560,7 +560,7 @@ function renderHomePage() {
           <span class="ev-tag">جوايز</span>
           <div class="ev-ico"><i class="fa-solid fa-award"></i></div>
           <h4>مسابقة التحول الشهرية</h4>
-          <p class="text-muted">ارفع صور تقدمك واكسب جوائز: اشتراك مجاني ومكملات وتيشيرتات BodA.</p>
+          <p class="text-muted">ارفع صور تقدمك واكسب جوائز: اشتراك مجاني ومكملات وتيشيرتات TREASURE.</p>
           <div class="ev-meta"><span><i class="fa-solid fa-gift"></i> فائزين كل شهر</span><span><i class="fa-regular fa-calendar"></i> آخر كل شهر</span></div>
           <a href="#/success-stories" class="btn-outline ev-btn">شوف قصص النجاح</a>
         </div>
@@ -797,7 +797,7 @@ function renderHowItWorksPage() {
  
 function renderServicesPage() {
   return `
-    <h2 class="gradient-text" style="text-align: center; margin-bottom: 30px;">خدمات منصة BodA</h2>
+    <h2 class="gradient-text" style="text-align: center; margin-bottom: 30px;">خدمات منصة TREASURE</h2>
     <div class="grid-3">
       <div class="glass-card">
         <h3 class="gold-text">متابعة أونلاين شاملة</h3>
@@ -986,7 +986,7 @@ function renderRegisterPage() {
         <span style="background: #fff1f2; color: var(--primary); font-size: 0.85rem; font-weight: 800; padding: 6px 16px; border-radius: 20px; display: inline-block; margin-bottom: 10px;">
           انطلاقة جديدة 🔥
         </span>
-        <h2 style="color: #0f172a; font-size: 1.8rem; font-weight: 900;">انضم إلى أبطال BodA</h2>
+        <h2 style="color: #0f172a; font-size: 1.8rem; font-weight: 900;">انضم إلى أبطال TREASURE</h2>
         <p class="text-muted" style="font-size: 0.95rem;">سجل بياناتك للبدء في تصميم برنامجك التدريبي والغذائي الخاص</p>
       </div>
  
@@ -1357,7 +1357,7 @@ function renderDashboardPage() {
           <!-- 1. فاعلية: تحدي الـ 30 يوم -->
           ${renderChallengeCard(profile)}
  
-          <!-- 2. أسبوعك مع BodA (اضغط على اليوم لتظهر تمارينه) -->
+          <!-- 2. أسبوعك مع TREASURE (اضغط على اليوم لتظهر تمارينه) -->
           ${renderWeekWithBoda(weekLocked)}
  
           <!-- 3. Nutrition (النظام الغذائي) -->
@@ -2904,7 +2904,7 @@ function subscriptionBanner(sub) {
         </div>`;
 }
  
-// ==================== أسبوعك مع BodA ====================
+// ==================== أسبوعك مع TREASURE ====================
 function weekDayIcon(plan) {
   if (!plan) return 'fa-bed';
   if (plan.title.includes('رجل')) return 'fa-person-running';
@@ -2960,7 +2960,7 @@ function renderWeekWithBoda(locked) {
   return `
     <div class="glass-card week-card" id="weekCard" data-locked="${locked ? 1 : 0}" style="padding: 25px;">
       <h3 style="color: #0f172a; font-size: 1.25rem; font-weight: 800; margin-bottom: 4px;">
-        <i class="fa-solid fa-calendar-week" style="color: var(--primary);"></i> أسبوعك مع BodA
+        <i class="fa-solid fa-calendar-week" style="color: var(--primary);"></i> أسبوعك مع TREASURE
       </h3>
       <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 16px;">اضغط على أي يوم وشوف تمارينه.</p>
       <div class="week-grid">${cards}</div>
